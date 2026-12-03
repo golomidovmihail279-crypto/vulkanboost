@@ -38,6 +38,7 @@ public final class OptimizationRegistrySelfTest {
         absentOrUnsupportedAdapterIsReadOnly();
         brokenOptionalApiFailsClosed();
         unadaptedBundledModRemainsReadOnly();
+        realAdaptersFailClosedWhenUpstreamClassesAreMissing();
         System.out.println("OptimizationRegistry: " + checks + " checks passed.");
     }
 
@@ -66,7 +67,7 @@ public final class OptimizationRegistrySelfTest {
         check(!entry(unsupported).canToggle(), "unsupported API cannot toggle");
     }
 
-    private static void brokenOptionalApiFailsClosed() {
+    private static void brokenOptionalApiFailsClosed() throws ReflectiveOperationException {
         FakeAdapter brokenProbe = new FakeAdapter();
         brokenProbe.failProbe = true;
         OptimizationRegistry.Entry probeEntry = entry(brokenProbe);
@@ -85,7 +86,7 @@ public final class OptimizationRegistrySelfTest {
         }
     }
 
-    private static void unadaptedBundledModRemainsReadOnly() {
+    private static void unadaptedBundledModRemainsReadOnly() throws ReflectiveOperationException {
         var loader = net.fabricmc.loader.api.FabricLoader.getInstance();
         loader.setModLoaded("test-read-only", true);
         OptimizationRegistry.Entry entry = new OptimizationRegistry.Entry(
@@ -100,6 +101,28 @@ public final class OptimizationRegistrySelfTest {
         } catch (IllegalStateException expected) {
             check(true, "unadapted component toggle is rejected");
         }
+    }
+
+    private static void realAdaptersFailClosedWhenUpstreamClassesAreMissing() {
+        var loader = net.fabricmc.loader.api.FabricLoader.getInstance();
+
+        loader.setModLoaded("dynamic_fps", false);
+        DynamicFpsAdapter dynamicFps = new DynamicFpsAdapter();
+        check(!dynamicFps.isInstalled(), "Dynamic FPS absence is detected");
+        check(!dynamicFps.isSupported(), "Dynamic FPS absent API is unsupported");
+
+        loader.setModLoaded("dynamic_fps", true);
+        check(dynamicFps.isInstalled(), "Dynamic FPS presence is detected");
+        check(!dynamicFps.isSupported(), "missing Dynamic FPS API class fails closed");
+        check(!new OptimizationRegistry.Entry("dynamic_fps", "title", "description", "status", dynamicFps)
+                .canToggle(), "Dynamic FPS cannot toggle without its expected API");
+
+        loader.setModLoaded("cullleaves", true);
+        CullLeavesAdapter cullLeaves = new CullLeavesAdapter();
+        check(cullLeaves.isInstalled(), "Cull Leaves presence is detected");
+        check(!cullLeaves.isSupported(), "missing Cull Leaves API class fails closed");
+        check(!new OptimizationRegistry.Entry("cullleaves", "title", "description", "status", cullLeaves)
+                .canToggle(), "Cull Leaves cannot toggle without its expected API");
     }
 
     private static OptimizationRegistry.Entry entry(OptimizationAdapter adapter) {
