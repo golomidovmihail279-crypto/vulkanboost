@@ -75,6 +75,30 @@ jobs:
             scripts/java-tests/dev/vulkanboost/memory/MemoryDistancePolicySelfTest.java
           java -cp build/memory-policy-tests dev.vulkanboost.memory.MemoryDistancePolicySelfTest
 
+      - name: Run Java config-persistence tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/config-persistence-tests
+          javac -encoding UTF-8 -d build/config-persistence-tests \
+            src/main/java/dev/vulkanboost/config/ConfigPersistence.java \
+            scripts/java-tests/dev/vulkanboost/config/ConfigPersistenceSelfTest.java
+          java -cp build/config-persistence-tests dev.vulkanboost.config.ConfigPersistenceSelfTest
+
+      - name: Run Java optimization-registry tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/optimization-registry-tests
+          javac -encoding UTF-8 -d build/optimization-registry-tests \
+            scripts/java-tests/net/fabricmc/loader/api/FabricLoader.java \
+            src/main/java/dev/vulkanboost/optimization/OptimizationAdapter.java \
+            src/main/java/dev/vulkanboost/optimization/DynamicFpsAdapter.java \
+            src/main/java/dev/vulkanboost/optimization/CullLeavesAdapter.java \
+            src/main/java/dev/vulkanboost/optimization/OptimizationRegistry.java \
+            scripts/java-tests/dev/vulkanboost/optimization/OptimizationRegistrySelfTest.java
+          java -cp build/optimization-registry-tests dev.vulkanboost.optimization.OptimizationRegistrySelfTest
+
       - name: Upload installable JAR
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

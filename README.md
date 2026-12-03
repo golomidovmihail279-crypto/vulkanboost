@@ -93,4 +93,4 @@ python3 scripts/check_bundle.py build/libs/vulkanboost-1.0.jar
 python3 -m unittest discover -s scripts -p "test_*.py"
 ```
 
-CI also compiles and runs dependency-free Java regression tests for transactional option changes, small-screen layout, and memory-distance policy. These checks do not replace a live Minecraft test.
+CI also compiles and runs dependency-free Java regression tests for transactional option changes, config persistence, optimization-registry and optional-API fallback, small-screen layout, and memory-distance policy. These checks do not replace a live Minecraft test.

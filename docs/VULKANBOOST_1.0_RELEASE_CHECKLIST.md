@@ -13,6 +13,8 @@
 - [x] Add tag-based build, test, checksum, and release automation.
 - [x] Confirm the v1.0 release build passes on GitHub Actions.
 - [x] Inspect the exact published release JAR and verify its 25 nested JARs and first-party classes.
+- [x] Add isolated config persistence tests for defaults, round trips, invalid values, and newer-schema file preservation.
+- [x] Add registry tests for adapter gating, missing optional mods, and missing upstream API classes.
 
 ## Manual Minecraft acceptance gate
 

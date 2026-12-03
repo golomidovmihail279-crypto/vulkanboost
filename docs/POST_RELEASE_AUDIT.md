@@ -10,6 +10,9 @@ Audit baseline: the published VulkanBoost 1.0 release and its exact JAR checksum
 - Release automation now runs only for explicit version-tag pushes. Ordinary pushes to main no longer trigger release publication.
 - The release workflow checks the tag/version match, passes the version to shell scripts through an environment variable, scopes write permission to the release job, and does not persist checkout credentials.
 - Removed the obsolete v0.6 workflow that could republish/overwrite the v0.6 release when a specially marked commit appeared on main.
+- Extracted config persistence into a dependency-free helper with round-trip tests, atomic writes, and read-only fallback for malformed or newer-schema files.
+- Hardened optimization registry entries so missing optional mods or broken upstream APIs fail closed instead of crashing the Control Center.
+- Added regression tests for configuration persistence, adapter gating, and real adapters with absent upstream classes.
 
 ## Compatibility decisions — do not change without runtime evidence
 
