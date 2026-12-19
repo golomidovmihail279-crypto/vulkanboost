@@ -30,7 +30,7 @@ public final class FixModClient implements ClientModInitializer {
                 if (FixModConfig.isFix()) {
                     FixModConfig.get().aimbotEnabled = !FixModConfig.get().aimbotEnabled;
                     FixModConfig.save();
-                    client.player.sendMessage(Text.literal("[FixMod] Aimbot: "
+                    if (client.player != null) client.player.sendMessage(Text.literal("[FixMod] Aimbot: "
                             + (FixModConfig.get().aimbotEnabled ? "ON" : "OFF")), true);
                 }
             }
@@ -38,7 +38,7 @@ public final class FixModClient implements ClientModInitializer {
                 if (FixModConfig.isFix()) {
                     FixModConfig.get().autoHitEnabled = !FixModConfig.get().autoHitEnabled;
                     FixModConfig.save();
-                    client.player.sendMessage(Text.literal("[FixMod] Auto-Hit: "
+                    if (client.player != null) client.player.sendMessage(Text.literal("[FixMod] Auto-Hit: "
                             + (FixModConfig.get().autoHitEnabled ? "ON" : "OFF")), true);
                 }
             }
