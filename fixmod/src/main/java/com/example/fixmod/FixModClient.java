@@ -6,9 +6,13 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public final class FixModClient implements ClientModInitializer {
+    private static final KeyBinding.Category CATEGORY =
+            KeyBinding.Category.create(Identifier.of("fixmod", "main"));
+
     private KeyBinding aimKey;
     private KeyBinding hitKey;
     private KeyBinding safeKey;
@@ -19,11 +23,11 @@ public final class FixModClient implements ClientModInitializer {
         System.out.println("[FixMod] role=" + FixModConfig.role());
 
         aimKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.fixmod.aim", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F6, "key.categories.fixmod"));
+                "key.fixmod.aim", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F6, CATEGORY));
         hitKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.fixmod.hit", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F7, "key.categories.fixmod"));
+                "key.fixmod.hit", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F7, CATEGORY));
         safeKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.fixmod.panic", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F9, "key.categories.fixmod"));
+                "key.fixmod.panic", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_F9, CATEGORY));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (aimKey.wasPressed()) {
