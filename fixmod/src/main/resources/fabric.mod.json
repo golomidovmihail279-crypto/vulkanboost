@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "fixmod",
+  "version": "${version}",
+  "name": "FixMod",
+  "description": "Client-side target practice toggles and safe instance handoff.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.fixmod.FixModClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}
